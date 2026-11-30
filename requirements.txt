@@ -1,0 +1,10 @@
+# torch + torchvision are installed separately (see Dockerfile / README) so that the
+# CPU or CUDA build can be chosen.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.5
+pillow>=10.0
+numpy>=1.26
+opencv-python-headless>=4.9
+transformers>=4.44,<5

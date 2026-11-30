@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabelAssist</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LabelAssist</h1>
+  <label>Project
+    <select id="project"></select>
+  </label>
+  <button id="newproject" title="create a new project (own images + own labels)">+ New</button>
+  <button id="delproject" title="delete this project with all its images and labels">Delete</button>
+  <label>Annotator <input id="annotator" value="me" size="8"></label>
+  <label>Mode
+    <select id="mode">
+      <option value="assisted">Assisted (AI on)</option>
+      <option value="manual">Manual (AI off)</option>
+    </select>
+  </label>
+  <span id="timer" title="time on this image">00:00</span>
+  <span id="actions" title="actions on this image">0 actions</span>
+  <span class="spacer"></span>
+  <span id="modelstate" title="model status"></span>
+  <a class="btn" id="exp_coco" href="#">Export COCO</a>
+  <a class="btn" id="exp_yolo" href="#">Export YOLO</a>
+  <a class="btn" id="exp_log" href="#">Worklog CSV</a>
+</header>
+
+<main>
+  <aside id="left">
+    <label class="btn primary" for="upload">Upload images</label>
+    <input id="upload" type="file" accept="image/*" multiple hidden>
+    <h2>Images</h2>
+    <ul id="imagelist"></ul>
+    <h2>Labels <small>(your own, keys 1-9)</small></h2>
+    <form id="classform">
+      <input id="classname" placeholder="label, e.g. car, tumor, signature" required>
+      <input id="classprompt" placeholder="describe it for the AI (optional)" title="e.g. label 'RBC' -> 'red blood cell'. The AI reads this instead of the label name.">
+      <button>Add</button>
+    </form>
+    <ul id="classlist"></ul>
+  </aside>
+
+  <section id="stage">
+    <div id="toolbar">
+      <button data-tool="select" title="V">Select</button>
+      <button data-tool="box" title="B">Box</button>
+      <button data-tool="polygon" title="P">Polygon</button>
+      <button data-tool="smart" title="S" class="ai">Smart click (AI)</button>
+      <button id="fit" title="F">Fit</button>
+    </div>
+    <canvas id="cv"></canvas>
+    <div id="hint"></div>
+    <div id="toast"></div>
+  </section>
+
+  <aside id="right">
+    <h2>AI assistance</h2>
+    <div class="ai-panel">
+      <label>Detector
+        <select id="detector">
+          <option value="open_vocab">Any label (open-vocabulary)</option>
+          <option value="custom">Custom model (trained on your labels)</option>
+        </select>
+      </label>
+      <p class="small" id="det_hint">Finds your label names in any image, no training needed.</p>
+      <label>Confidence ≥ <output id="thr_out">0.30</output>
+        <input id="thr" type="range" min="0.05" max="0.95" step="0.05" value="0.3"></label>
+      <button id="prelabel" class="ai">Auto pre-label (N)</button>
+      <button id="acceptall">Accept all proposals (Shift+A)</button>
+    </div>
+    <h2>Annotations</h2>
+    <ul id="annlist"></ul>
+    <button id="done" class="primary big">Done &amp; next image (Enter*)</button>
+    <p class="small">*Enter commits a polygon / smart-click mask while one is being drawn.
+      "Done" writes time and action count to the worklog.</p>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

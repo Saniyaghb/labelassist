@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabelAssist</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LabelAssist</h1>
+  <label>Annotator <input id="annotator" value="me" size="8"></label>
+  <label>Mode
+    <select id="mode">
+      <option value="assisted">Assisted (AI on)</option>
+      <option value="manual">Manual (AI off)</option>
+    </select>
+  </label>
+  <span id="timer" title="time on this image">00:00</span>
+  <span id="actions" title="actions on this image">0 actions</span>
+  <span class="spacer"></span>
+  <span id="modelstate" title="model status"></span>
+  <a class="btn" href="api/export?format=coco">Export COCO</a>
+  <a class="btn" href="api/export?format=yolo">Export YOLO</a>
+  <a class="btn" href="api/worklog.csv">Worklog CSV</a>
+</header>
+
+<main>
+  <aside id="left">
+    <label class="btn primary" for="upload">Upload images</label>
+    <input id="upload" type="file" accept="image/*" multiple hidden>
+    <h2>Images</h2>
+    <ul id="imagelist"></ul>
+    <h2>Classes <small>(keys 1-9)</small></h2>
+    <form id="classform"><input id="classname" placeholder="new class" required><button>Add</button></form>
+    <ul id="classlist"></ul>
+  </aside>
+
+  <section id="stage">
+    <div id="toolbar">
+      <button data-tool="select" title="V">Select</button>
+      <button data-tool="box" title="B">Box</button>
+      <button data-tool="polygon" title="P">Polygon</button>
+      <button data-tool="smart" title="S" class="ai">Smart click (AI)</button>
+      <button id="fit" title="F">Fit</button>
+    </div>
+    <canvas id="cv"></canvas>
+    <div id="hint"></div>
+    <div id="toast"></div>
+  </section>
+
+  <aside id="right">
+    <h2>AI assistance</h2>
+    <div class="ai-panel">
+      <label>Confidence ≥ <output id="thr_out">0.50</output>
+        <input id="thr" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label>
+      <button id="prelabel" class="ai">Auto pre-label (N)</button>
+      <button id="acceptall">Accept all proposals (Shift+A)</button>
+    </div>
+    <h2>Annotations</h2>
+    <ul id="annlist"></ul>
+    <button id="done" class="primary big">Done &amp; next image (Enter*)</button>
+    <p class="small">*Enter commits a polygon / smart-click mask while one is being drawn.
+      "Done" writes time and action count to the worklog.</p>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
