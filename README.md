@@ -23,8 +23,9 @@ this project; the models, libraries and datasets are listed under [References](#
 
 | What | Link |
 |---|---|
-| Fine-tuned custom model (Hugging Face) | TBD |
-| Dataset annotated with LabelAssist (COCO, with images) | TBD |
+| Source code | https://github.com/Saniyaghb/labelassist |
+| Fine-tuned custom model (Hugging Face) | https://huggingface.co/Saniya41/labelassist-shelf-fasterrcnn |
+| Dataset annotated with LabelAssist (COCO + YOLO, with images) | https://huggingface.co/datasets/Saniya41/labelassist-underwater-coco |
 | Project report and demo video | submitted on Moodle |
 
 ## Run (one command)
@@ -80,7 +81,7 @@ python scripts/finetune_detector.py --coco my_export/annotations.json --root my_
 # restart the server -> "Custom model" becomes selectable in the AI panel
 ```
 
-The published model was trained this way on 300 SKU-110K shelf tiles (one class, `product`); see step 3 below.
+The published model was trained this way on 300 SKU-110K shelf tiles (one class, `product`); see step 3 of the evaluation commands below.
 
 ## API
 
